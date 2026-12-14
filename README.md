@@ -94,7 +94,9 @@ Elsewhere, expect agreement in the data rather than in the files:
 [`docs/pipeline.md`](docs/pipeline.md) describes each step: the code that runs
 it, its inputs and outputs, the public data it needs, and the computing it
 took. [`data/README.md`](data/README.md) lists the derived products and the
-intermediate products from which they are recomputed:
+intermediate products from which they are recomputed; the intermediate
+products (6.7 GB) are on Zenodo,
+[doi:10.5281/zenodo.25204353](https://doi.org/10.5281/zenodo.25204353):
 
 ```sh
 cp config/export.example.yaml config/export.yaml   # fill in the paths

@@ -7,7 +7,7 @@ is under the MIT License.
 | Tier | What | Size | Where |
 |---|---|---|---|
 | Derived products (level 1) | Per-source table, per-bin [O II] and FIR products, inputs of every figure and of every number | ~8 MB | shipped with the code as `data/derived/`; also on Zenodo |
-| Intermediate products (level 2) | Inputs from which the derived products are recomputed by `python -m hotdust_clock.export` | 6.9 GB | Zenodo only |
+| Intermediate products (level 2) | Inputs from which the derived products are recomputed by `python -m hotdust_clock.export` | 6.7 GB | Zenodo only ([doi:10.5281/zenodo.25204353](https://doi.org/10.5281/zenodo.25204353)) |
 
 ## Derived products
 
@@ -38,10 +38,21 @@ python -c "from hotdust_clock.derived import DerivedDir; DerivedDir('data/derive
 
 Needed only to rerun `python -m hotdust_clock.export` (and, for the
 restartable drivers, the last rows); not needed for the figures and numbers.
-They are archived on Zenodo as one directory, `level2/`, with a `SHA256SUMS`
-file (26,177 files, 6.9 GB). `config/export.example.yaml` points the export at
-this layout; check the download with `sha256sum -c SHA256SUMS` inside
-`level2/`.
+They are archived on Zenodo
+([doi:10.5281/zenodo.25204353](https://doi.org/10.5281/zenodo.25204353)) as
+one directory, `level2/` (42,996 files, 6.7 GB), split into one tar file per top-level directory
+(`level2_<dir>.tar`, checksums in `TARBALLS.sha256`). Unpack all of them in
+the same place and check the result with `sha256sum -c SHA256SUMS` inside
+`level2/` (the file is also on Zenodo):
+
+```sh
+sha256sum -c TARBALLS.sha256
+for f in level2_*.tar; do tar -xf "$f"; done
+cp SHA256SUMS level2/ && (cd level2 && sha256sum -c --quiet SHA256SUMS)
+```
+
+`config/export.example.yaml` and `config/agn_sed.example.yaml` point at this
+layout.
 
 | Path in `level2/` | Product | Size | Used by |
 |---|---|---|---|
@@ -61,7 +72,7 @@ this layout; check the download with `sha256sum -c SHA256SUMS` inside
 | `robustness/host_refits.parquet` | Host-starlight injection refits | 34 MB | host-starlight test |
 | `robustness/alternative_sequences/` | Per-bin tables of the three alternative sequences | 0.02 MB | alternative sequences |
 | `robustness/cat3d/` | CAT3D-WIND refit checkpoints | 86 MB | CAT3D comparison |
-| `robustness/agn_templates/` | `fits.csv`, `references.csv`, `envelope.csv` and the per-chunk library fits (`chunks/`, `refits/`) of `hotdust_clock.robustness.agn_sed_fits` | 298 MB | Figure 9 |
+| `robustness/agn_templates/` | `fits.csv`, `references.csv`, `envelope.csv` and the per-chunk library fits (`chunks/`, `refits/`) of `hotdust_clock.robustness.agn_sed_fits`; `fits.csv` holds the production fits, whose Monte Carlo intervals a rerun reproduces to 3.4% (`docs/pipeline.md`) | 298 MB | Figure 9 |
 
 The CAT3D-WIND template grid, the CLUMPY and SKIRTOR libraries, the
 Mullaney et al. (2011) and Symeonidis et al. (2016) SEDs and the BC03 stellar

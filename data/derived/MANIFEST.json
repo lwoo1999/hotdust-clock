@@ -114,8 +114,8 @@
     "record": {
      "inputs": {
       "envelope": {
-       "path": "d_envelope.csv",
-       "sha256": "c24ee58f62f60e155a241fd1659331b393c13521cdfa6ebf886fac24f659914f"
+       "path": "envelope.csv",
+       "sha256": "6a0350099d5eb5e3310d22a8ebc92e077699860bc86c2df31139278997f3f256"
       },
       "fits": {
        "path": "fits.csv",
