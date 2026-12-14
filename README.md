@@ -130,7 +130,11 @@ number of bins, bootstrap sizes, cosmology) are in
 ## Citation
 
 If you use this code or the derived products, please cite the paper
-(Wu et al., ApJ Letters, accepted) and this archive on Zenodo.
+(Wu et al., ApJ Letters, accepted) and the archive of this release on Zenodo,
+[doi:10.5281/zenodo.25205070](https://doi.org/10.5281/zenodo.25205070)
+(all versions: [doi:10.5281/zenodo.25205069](https://doi.org/10.5281/zenodo.25205069)).
+The intermediate products of level 2 are
+[doi:10.5281/zenodo.25204353](https://doi.org/10.5281/zenodo.25204353).
 
 ## License
 
