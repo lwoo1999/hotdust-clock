@@ -40,13 +40,15 @@ Needed only to rerun `python -m hotdust_clock.export` (and, for the
 restartable drivers, the last rows); not needed for the figures and numbers.
 They are archived on Zenodo
 ([doi:10.5281/zenodo.25204353](https://doi.org/10.5281/zenodo.25204353)) as
-one directory, `level2/` (42,996 files, 6.7 GB), split into one tar file per top-level directory
-(`level2_<dir>.tar`, checksums in `TARBALLS.sha256`). Unpack all of them in
-the same place and check the result with `sha256sum -c SHA256SUMS` inside
-`level2/` (the file is also on Zenodo):
+one directory, `level2/` (42,996 files, 6.7 GB), split into one tar file per
+top-level directory (`level2_<dir>.tar`). The three largest are split further
+into 256 MB parts (`level2_<dir>.tar.partNN`). `TARBALLS.sha256` checks the
+parts and the joined tar files, and `SHA256SUMS` every unpacked file:
 
 ```sh
-sha256sum -c TARBALLS.sha256
+sha256sum -c --ignore-missing TARBALLS.sha256          # the downloaded parts
+for n in oii robustness spectra; do cat level2_$n.tar.part* > level2_$n.tar; done
+sha256sum -c --ignore-missing TARBALLS.sha256          # the joined tar files
 for f in level2_*.tar; do tar -xf "$f"; done
 cp SHA256SUMS level2/ && (cd level2 && sha256sum -c --quiet SHA256SUMS)
 ```
