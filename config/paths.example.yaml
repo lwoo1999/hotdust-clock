@@ -1,0 +1,4 @@
+# Copy to config/paths.yaml (git-ignored) and fill in local paths.
+# Level 1 (figures and numbers from derived products) needs only `derived`.
+derived: data/derived          # unpacked derived products (see data/README.md)
+output: build                  # figures and number tables are written here

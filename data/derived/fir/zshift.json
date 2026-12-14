@@ -1,0 +1,24 @@
+{
+ "aggregates": {
+  "aggfull1": {
+   "lir": 459921488702.00256,
+   "n": 3983
+  },
+  "agglowz1": {
+   "lir": 451970405520.1427,
+   "n": 733
+  }
+ },
+ "campaigns": [
+  "aggfull1",
+  "agglowz1"
+ ],
+ "delta_log_sfr": -0.007573702730365284,
+ "interval": {
+  "n": 1000,
+  "p16": -0.0567662124406138,
+  "p50": -0.0006063478819102741,
+  "p84": 0.07299498750542348
+ },
+ "method": "log10 L(low-z aggregate) - log10 L(full aggregate); the interval combines the two Monte Carlo sets as independent, an approximation because the low-z aggregate is a subset of the full one"
+}

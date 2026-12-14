@@ -1,0 +1,67 @@
+# Inputs of `python -m hotdust_clock.export` (one section per step).
+# Copy to config/export.yaml (git-ignored) and replace <level-2> with the
+# unpacked level-2 intermediate products (layout in data/README.md). Relative
+# paths are resolved against the current working directory.
+sample:
+  run: <level-2>
+  # Keys other than `run` are relative to `run`. Omitting `steps` runs both.
+  # `table` writes the per-source table. `ukidss` recomputes the paired
+  # passes against the full-parent chi-squared gate. A missing file errors.
+  steps: [table, ukidss]
+  sources: tables/sources.parquet
+  fits: sed_fits/fits.parquet
+  # The fit identifier stored in the `fit_id` column of the SED fit table.
+  fit_id: optwise_lsw3c_w4prov_v20260924
+  photometry_long: photometry/long.parquet
+  photometry_sources: photometry/sources.parquet
+  sed_photometry_long: sed_photometry/long.parquet
+  specm_sdss_npy: spectra/sdss/specm.npy
+  specm_sdss_ids: spectra/sdss/specm_ids.parquet
+  specm_desi_npy: spectra/desi/specm.npy
+  specm_desi_ids: spectra/desi/specm_ids.parquet
+  coverage_glob: tables/spectral_coverage_*.parquet
+  ukidss_pairs: tables/ukidss_pairs.parquet
+oii:
+  run: <level-2>
+  # Sub-steps. sequence: per-bin [O II] SFR reduced from the line-fit chains
+  # (oii/mcmc_bin*.npy); line_fits: composites from oii/specm.npy and the bootstrap
+  # composites (oii/median_composites_bin*.npy) plus the figure draws; reference_sed:
+  # the reference SED; aperture and host_starlight: the two robustness tests.
+  # sequence, line_fits, aperture and host_starlight need the per-source table, so
+  # the sample step runs first.
+  steps: [sequence, line_fits, reference_sed, aperture, host_starlight]
+  # reference_sed: SED-fit table, long-format photometry and parent table, and the
+  # 2.5 Gyr, Z = 0.02 SSP spectrum (gzipped, Angstrom and flux; see
+  # docs/pipeline.md, "Third-party models").
+  fit_table: <level-2>/sed_fits/fits.parquet
+  photometry_long: <level-2>/sed_photometry/long.parquet
+  parents: <level-2>/tables/parents.parquet
+  stellar_template: <SSP spectrum file>
+  # aperture: the matched-sample stacks, with membership.parquet and
+  # stacks/joint/draws_joint_bin<b>_<group>.npz.
+  aperture_stacks: <level-2>/robustness/aperture
+  # host_starlight: the host-injection SED refits, one row per source and
+  # scenario (scatter_d0 ... scatter_d3 are the random draws).
+  host_refits: <level-2>/robustness/host_refits.parquet
+fir:
+  run: <level-2>
+  # Campaigns refitted from the stacked photometry. The whole-sample shift
+  # needs both aggregates; the figure sequences need main8 and the two
+  # redshift-split campaigns.
+  campaigns: [main8, zmatch, z2cf4, aggfull1, agglowz1]
+  # Sub-steps: the fits carry the Monte Carlo, the images and the robustness
+  # refits are quick, so they can be rerun on their own.
+  steps: [fits, stamps, robustness]
+  # Per-bin tables of the three alternative sequences: fir_nodes_final.csv
+  # and oii_bins_final.csv.
+  alternatives: <level-2>/robustness/alternative_sequences
+robustness:
+  run: <level-2>
+  # Checkpoint directory of `python -m hotdust_clock.robustness.jobs cat3d`.
+  cat3d_results: <level-2>/robustness/cat3d
+agn_templates:
+  # Results of the AGN-template refits of the FIR stacks (Appendix A.4):
+  # fixed templates, one row per bin and template; and the library envelope,
+  # one row per bin, band set, template group and acceptance threshold.
+  fits: <level-2>/robustness/agn_templates/fits.csv
+  envelope: <level-2>/robustness/agn_templates/envelope.csv

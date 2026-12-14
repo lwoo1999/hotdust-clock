@@ -1,0 +1,101 @@
+# Analysis choices of the paper. Every function receives the values it needs
+# from this file explicitly; nothing in src/ carries a hidden default.
+# Physical, literature and instrument constants (SFR calibrations, Calzetti
+# curve, kappa_850, aperture corrections, band data) live in qsokit.constants.
+
+cosmology:
+  sed: Planck15          # SED fits, L5100, dust luminosities
+  mbb: Planck18          # FIR modified-blackbody fits
+
+sample:
+  log_lbol_min: 46.0               # strict: log L_bol > 46
+  z_oii: [0.8, 1.3]                # open interval
+  z_fir: [0.36, 2.0]               # open interval
+  desi_snr_conti_min: 2.0
+  desi_log_l3000_min: 0.0
+  first_match_arcsec: 2.0          # DESI; SDSS uses the DR16Q FIRST flag
+  vlass_match_arcsec: 3.0
+  vlass_snr_min: 5.0
+  w12_snr_min: 3.0
+  av_max: 0.3                      # compared with the physical A_V only
+  log_cf_min: -1.2                 # strict: log CF > -1.2; no upper bound
+  log_lbol_precut: 45.5            # wide parent only; strict log L_bol >
+  log_mbh_min: 0.0                 # strict: log M_BH >
+  chi2_gate_k: 2.0                 # survey-wise log10 chi2 < median + k * MAD
+  chi2_mad_scale: 1.4826           # sigma = scale * MAD of log10(chi2)
+  repeat_match_arcsec: 1.0         # SDSS–DESI unique nearest-neighbor radius
+  repeat_dz_norm_max: 0.01         # strict: |z_desi - z_sdss| / (1 + z_sdss)
+  w34_detect_nsigma: 3.0           # W3/W4 detection on statistical SNR
+
+bins:
+  oii: 10
+  fir: 8
+  fir_zmatch: 4                    # FIR sources with z inside z_oii
+  fir_zsplit: 4                    # per redshift half
+
+oii:
+  narrow_line_ratio: {fiducial: 0.5, low: 0.0, high: 1.5}
+  mcmc: {n_bootstrap: 1000, n_walkers: 32, n_steps: 10000, discard: 3000, thin: 100}
+  l3000_statistic: median_linear
+  line_figure_draws: {n: 100, seed_offset: 7}
+  bootstrap_seed_offset: 17
+
+fir:
+  estimator: B                     # median(f/w) * median(w), w = L_bol / (4 pi D_L^2)
+  stamp_arcmin: 5.0
+  stamp_blank_max_frac: 0.5
+  n_bootstrap: 200
+  mbb: {beta: 2.0, agn_template: 0, n_mc: 1000, seed: 42}
+  zshift: {seed: 0}                # seed of the aggregate Monte Carlo pairing
+  sed_grid: {lo_um: 2.5, hi_um: 800.0, n: 220}   # observed-frame SED model grid (Fig. 8)
+
+attenuation:
+  reference_mass:
+    log_mbh: 8.9                   # sample median M_BH, Kormendy & Ho anchor
+    log_mstar_local: 11.18         # Kormendy & Ho at log M_BH = 8.9, B/T = 1
+    evolution: {gamma: 0.74, z_ref: 1.16, slope: 1.16}
+  energy_balance: {c_fiducial: 2.0, c_low: 1.0, c_high: 2.55}
+
+robustness:
+  cat3d:
+    inclinations_deg: [0, 15, 30, 45, 60, 75, 90]
+    type1_indices: [0, 1, 2, 3]
+    coarse_offsets: [-3, -2, -1, -0.5, 0, 0.5, 1]
+    refine_ns: [50, 200, 500]
+    main_n: 200
+    coarse_slack: 0.5
+    av_bound_atol: 1.0e-6
+    within_dex: 0.1                # |delta log CF| counted as agreeing
+  inclination: {cone_half_angles_deg: [30, 45, 60], coverage: 0.68}
+  nlr_attenuation:
+    av_test: 2.0                   # A_V toward the narrow-line region
+  agn_templates:
+    # Library envelope of Figure 9: W3-500 um (7 bands), CLUMPY + SKIRTOR
+    # (i <= 40 deg) + CAT3D-WIND (i <= 45 deg), chi2 <= chi2_ref + 9 s^2.
+    envelope: {bands: 7, group: combined type 1, cut: 9}
+  host_starlight:
+    seed: 20261008
+    n_draws: 4
+    coherent_multipliers: [0.5, 1.0, 2.0]
+    forward_scatter_dex: 0.29
+    injection_mass_offset: 0.15
+    stellar_template_age_gyr: 2.5
+    stellar_template_metallicity: 0.02
+    bell_mass_to_light: {intercept: -0.306, slope: 1.097, solar_r_ab_mag: 4.65}
+  aperture:                        # survey-contrast aperture estimate
+    groups: [desi_1p5as, boss_2as, sdss_legacy_3as]   # first group is the reference
+    fiber_diameter_arcsec: [1.5, 2.0, 3.0]
+    contrast_draws: {n: 5000, seed: 20261002}
+    profile_fit:                   # free Sersic n and R_e, no seeing
+      seeing_arcsec: 0.0
+      initial: [[0.3, 3.0], [1.0, 3.0], [2.0, 5.0]]   # (n, R_e / kpc) starts
+      n_bounds: [0.2, 4.0]
+      re_kpc_bounds: [0.1, 30.0]
+      quadrature_order: 256
+  alternative_sequences: {scenarios: [lbol, mbh, both], factor: 3.0, log_lbol_min: 45.5}
+  null_mc: {n_draws: 1000, seed: 20261001}
+
+reference_sed:                     # Fig. 4 example source and display grid
+  source_id: "sdss:7584-56957-24"
+  wave_um: {lo: 0.12, hi: 30.0, n: 900}   # log-spaced rest-frame grid
+  ylim_lo: 0.04

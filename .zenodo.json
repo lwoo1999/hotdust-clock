@@ -1,0 +1,40 @@
+{
+  "title": "hotdust-clock: reproduction code and derived data for \"A hot-dust clock reveals host-galaxy evolution driven by quasar feedback\"",
+  "upload_type": "software",
+  "description": "<p>Code and derived data products that reproduce the figures and quantitative results of Wu et al., <em>A hot-dust clock reveals host-galaxy evolution driven by quasar feedback</em> (The Astrophysical Journal Letters, accepted). Level 1 rebuilds Figures 1&ndash;11 and the numbers of the paper from the derived products in <code>data/derived/</code>; level 2 contains the code that computed those products from public SDSS, DESI, WISE/unWISE, Legacy Surveys, UKIDSS and H-ATLAS data. The code is released under the MIT License; the derived products are released under the Creative Commons Attribution 4.0 International License.</p>",
+  "creators": [
+    {
+      "name": "Wu, Liang",
+      "affiliation": "Chizhou University; University of Science and Technology of China"
+    },
+    {
+      "name": "Wang, Jun-Xian",
+      "affiliation": "University of Science and Technology of China; Guizhou University"
+    },
+    {
+      "name": "Kang, Jia-Lai",
+      "affiliation": "University of Science and Technology of China"
+    },
+    {
+      "name": "Ho, Luis C.",
+      "affiliation": "Kavli Institute for Astronomy and Astrophysics, Peking University; Peking University"
+    },
+    {
+      "name": "Wang, Jun-Feng",
+      "affiliation": "Xiamen University"
+    },
+    {
+      "name": "He, Zhi-Cheng",
+      "affiliation": "University of Science and Technology of China"
+    }
+  ],
+  "license": "mit",
+  "keywords": [
+    "quasars",
+    "AGN host galaxies",
+    "galaxy evolution",
+    "star formation",
+    "dust",
+    "hot dust covering factor"
+  ]
+}

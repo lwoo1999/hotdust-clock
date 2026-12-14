@@ -1,0 +1,75 @@
+{
+ "chain_shapes": [
+  [
+   1000,
+   2240,
+   10
+  ],
+  [
+   1000,
+   2240,
+   10
+  ],
+  [
+   1000,
+   2240,
+   10
+  ],
+  [
+   1000,
+   2240,
+   10
+  ],
+  [
+   1000,
+   2240,
+   10
+  ],
+  [
+   1000,
+   2240,
+   10
+  ],
+  [
+   1000,
+   2240,
+   10
+  ],
+  [
+   1000,
+   2240,
+   10
+  ],
+  [
+   1000,
+   2240,
+   10
+  ],
+  [
+   1000,
+   2240,
+   10
+  ]
+ ],
+ "l3000": "median of the linear L3000 of the members (erg/s)",
+ "n_bins": 10,
+ "n_nonfinite_chains": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "n_samples_used": 2240,
+ "narrow_line_ratio": {
+  "fiducial": 0.5,
+  "high": 1.5,
+  "low": 0.0
+ },
+ "reduction": "line fluxes and SFR per posterior sample; median per bootstrap chain; 16/50/84th percentiles across bootstraps"
+}

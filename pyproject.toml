@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hotdust-clock"
+version = "1.0.0"
+description = "Reproduction code for 'A hot-dust clock reveals host-galaxy evolution driven by quasar feedback'"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "astropy>=5.3",
+    "matplotlib>=3.7",
+    "pandas>=2.0",
+    "pyarrow>=11",
+    "emcee>=3.1",
+    "pyyaml>=6.0",
+    "qsokit @ git+https://github.com/lwoo1999/qsokit@v0.4.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+# Level 2 of Figure 9 only (the torus-library refits).
+agn-sed = ["numba>=0.57", "h5py>=3.8"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hotdust_clock"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["src", "tests", "tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

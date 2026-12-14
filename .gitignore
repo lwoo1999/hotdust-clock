@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.egg-info/
+vendor/
+dist/
+config/paths.yaml
+config/export.yaml
+data/*
+!data/README.md
+!data/derived/
+.DS_Store
+build/
+.pytest_cache/
+.ruff_cache/
+config/agn_sed.yaml

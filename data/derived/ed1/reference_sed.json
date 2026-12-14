@@ -1,0 +1,31 @@
+{
+ "bands": [
+  "sdss_g",
+  "sdss_i",
+  "sdss_r",
+  "sdss_u",
+  "sdss_z",
+  "wise_w1",
+  "wise_w2",
+  "wise_w3",
+  "wise_w4"
+ ],
+ "chi2": 10.017544630508471,
+ "kinds": [
+  "gaussian",
+  "gaussian",
+  "gaussian",
+  "gaussian",
+  "gaussian",
+  "gaussian",
+  "gaussian",
+  "gaussian",
+  "upper_limit"
+ ],
+ "log_host_mass_injection_scale": 10.740154657060817,
+ "log_mbh": 8.44686526921672,
+ "n_detected": 8,
+ "source_id": "sdss:7584-56957-24",
+ "units": "lambda L_lambda in erg/s; band wavelengths in rest-frame um",
+ "z": 1.0524765253067017
+}

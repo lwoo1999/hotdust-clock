@@ -1,0 +1,19 @@
+{
+ "counts_full_sample": {
+  "boss_2as": 8308,
+  "desi_1p5as": 5984,
+  "sdss_legacy_3as": 11594
+ },
+ "counts_matched": {
+  "boss_2as": 3858,
+  "desi_1p5as": 3858,
+  "sdss_legacy_3as": 3858
+ },
+ "groups": [
+  "desi_1p5as",
+  "boss_2as",
+  "sdss_legacy_3as"
+ ],
+ "matched_redshift_median": 1.1775030000000002,
+ "oii0": "bootstrap AGN-subtracted [O II] strength of the matched composite of each (bin, fibre group); axes (bin, group, bootstrap)"
+}

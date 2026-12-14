@@ -1,0 +1,10 @@
+# Inputs of `python -m hotdust_clock.robustness.agn_sed_fits` (Figure 9,
+# Appendix A.4). Copy to config/agn_sed.yaml (git-ignored) and fill in.
+# The third-party files are described in docs/pipeline.md.
+run: <level-2>                               # FIR and WISE stacking products
+output: <level-2>/robustness/agn_templates   # fits.csv, references.csv, envelope.csv
+mullaney_arxiv_source: <arXiv:1102.1425 source tarball>
+symeonidis_supplement: <Symeonidis et al. 2016 supplementary zip (table2.txt)>
+clumpy: <CLUMPY library>/complete.hdf5
+skirtor: <SKIRTOR library>/complete.hdf5
+cat3d_cache: <CAT3D-WIND grid cache from create_grid_cache>
